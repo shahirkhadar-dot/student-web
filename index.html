@@ -1,0 +1,476 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Student Academic Management System</title>
+
+<style>
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #f0f5f1;
+    color: #183b2c;
+}
+
+header {
+    background: linear-gradient(120deg, #064e3b, #047857);
+    color: white;
+    padding: 30px 15px;
+    text-align: center;
+}
+
+header h1 {
+    font-size: 27px;
+    margin-bottom: 10px;
+}
+
+header p {
+    color: #d1fae5;
+}
+
+nav {
+    background: #022c22;
+    padding: 15px;
+    text-align: center;
+}
+
+nav a {
+    color: white;
+    text-decoration: none;
+    margin: 12px;
+    font-weight: bold;
+}
+
+.container {
+    width: 90%;
+    max-width: 1100px;
+    margin: 30px auto;
+}
+
+.dashboard {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 25px;
+}
+
+.stat {
+    background: white;
+    padding: 22px;
+    border-radius: 12px;
+    border-left: 5px solid #059669;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.stat h3 {
+    color: #64748b;
+    font-size: 14px;
+}
+
+.stat p {
+    font-size: 28px;
+    font-weight: bold;
+    color: #047857;
+    margin-top: 12px;
+}
+
+.card {
+    background: white;
+    padding: 25px;
+    margin-bottom: 25px;
+    border-radius: 12px;
+    box-shadow: 0 3px 12px #00000010;
+}
+
+.card h2 {
+    color: #047857;
+    margin-bottom: 20px;
+}
+
+.form-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+    gap: 15px;
+}
+
+label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 7px;
+}
+
+input {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid #cbd5d1;
+    border-radius: 7px;
+    margin-bottom: 12px;
+}
+
+input:focus {
+    outline: 2px solid #10b981;
+    border-color: #10b981;
+}
+
+button {
+    background: #047857;
+    color: white;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 7px;
+    cursor: pointer;
+    font-weight: bold;
+    margin: 8px 5px 0 0;
+}
+
+button:hover {
+    background: #064e3b;
+}
+
+.delete-btn {
+    background: #dc2626;
+    padding: 8px 12px;
+}
+
+.delete-btn:hover {
+    background: #991b1b;
+}
+
+.table-wrap {
+    overflow-x: auto;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    min-width: 650px;
+}
+
+th, td {
+    padding: 13px;
+    text-align: center;
+    border-bottom: 1px solid #e2e8f0;
+}
+
+th {
+    background: #064e3b;
+    color: white;
+}
+
+tr:hover {
+    background: #f0fdf4;
+}
+
+.result-box {
+    background: #ecfdf5;
+    border: 1px solid #a7f3d0;
+    border-radius: 10px;
+    padding: 20px;
+    margin-top: 20px;
+    line-height: 2;
+    display: none;
+}
+
+footer {
+    background: #022c22;
+    color: white;
+    text-align: center;
+    padding: 25px;
+    margin-top: 40px;
+}
+
+@media(max-width: 600px) {
+    header h1 {
+        font-size: 21px;
+    }
+
+    nav a {
+        display: inline-block;
+        margin: 7px;
+    }
+
+    .container {
+        width: 94%;
+    }
+}
+</style>
+</head>
+
+<body>
+
+<header>
+    <h1>STUDENT ACADEMIC MANAGEMENT SYSTEM</h1>
+    <p>Academic Record & Performance Management Portal</p>
+    <p>G M University | Davangere</p>
+</header>
+
+<nav>
+    <a href="#dashboard">Dashboard</a>
+    <a href="#register">Add Student</a>
+    <a href="#records">Student Records</a>
+</nav>
+
+<div class="container">
+
+<section class="dashboard" id="dashboard">
+
+    <div class="stat">
+        <h3>Total Students</h3>
+        <p id="totalStudents">0</p>
+    </div>
+
+    <div class="stat">
+        <h3>Passed Students</h3>
+        <p id="passedStudents">0</p>
+    </div>
+
+    <div class="stat">
+        <h3>Failed Students</h3>
+        <p id="failedStudents">0</p>
+    </div>
+
+    <div class="stat">
+        <h3>Class Average</h3>
+        <p id="classAverage">0%</p>
+    </div>
+
+</section>
+
+<section class="card" id="register">
+
+    <h2>Student Registration</h2>
+
+    <div class="form-grid">
+
+        <div>
+            <label>Student ID</label>
+            <input type="text" id="studentId" placeholder="Enter Student ID">
+        </div>
+
+        <div>
+            <label>Student Name</label>
+            <input type="text" id="studentName" placeholder="Enter Student Name">
+        </div>
+
+        <div>
+            <label>Subject 1 Marks</label>
+            <input type="number" id="mark1" min="0" max="100" placeholder="0 - 100">
+        </div>
+
+        <div>
+            <label>Subject 2 Marks</label>
+            <input type="number" id="mark2" min="0" max="100" placeholder="0 - 100">
+        </div>
+
+        <div>
+            <label>Subject 3 Marks</label>
+            <input type="number" id="mark3" min="0" max="100" placeholder="0 - 100">
+        </div>
+
+    </div>
+
+    <button onclick="addStudent()">Add Student Record</button>
+    <button onclick="clearForm()">Clear Form</button>
+
+    <div class="result-box" id="resultBox"></div>
+
+</section>
+
+<section class="card" id="records">
+
+    <h2>Student Academic Records</h2>
+
+    <input type="text" id="searchInput"
+    placeholder="Search by ID or Name..."
+    oninput="displayStudents()">
+
+    <div class="table-wrap">
+    <table>
+        <thead>
+            <tr>
+                <th>Student ID</th>
+                <th>Name</th>
+                <th>Total</th>
+                <th>Average</th>
+                <th>Percentage</th>
+                <th>Status</th>
+                <th>Action</th>
+            </tr>
+        </thead>
+
+        <tbody id="studentTable">
+            <tr>
+                <td colspan="7">No student records available.</td>
+            </tr>
+        </tbody>
+    </table>
+    </div>
+
+</section>
+
+</div>
+
+<footer>
+    <h3>Student Academic Record Management System</h3>
+    <p>Developed as a C Programming PBL Project</p>
+    <p>G M University, Davangere</p>
+</footer>
+
+<script>
+
+let students = [];
+
+function addStudent() {
+
+    let id = document.getElementById("studentId").value.trim();
+    let name = document.getElementById("studentName").value.trim();
+
+    let fields = ["mark1", "mark2", "mark3"];
+
+    if (!id || !name || fields.some(f =>
+        document.getElementById(f).value === "")) {
+        alert("Please fill all the fields.");
+        return;
+    }
+
+    let marks = fields.map(f =>
+        Number(document.getElementById(f).value));
+
+    if (marks.some(m => !Number.isInteger(m) || m < 0 || m > 100)) {
+        alert("Enter valid marks between 0 and 100.");
+        return;
+    }
+
+    if (students.some(s => s.id.toLowerCase() === id.toLowerCase())) {
+        alert("Student ID already exists.");
+        return;
+    }
+
+    let total = marks.reduce((a, b) => a + b, 0);
+    let average = total / 3;
+    let percentage = (total / 300) * 100;
+    let status = marks.every(m => m >= 40) ? "PASS" : "FAIL";
+
+    let student = {
+        id: id,
+        name: name,
+        total: total,
+        average: average,
+        percentage: percentage,
+        status: status
+    };
+
+    students.push(student);
+
+    showResult(student);
+    displayStudents();
+    updateDashboard();
+    clearForm();
+}
+
+function showResult(s) {
+
+    let box = document.getElementById("resultBox");
+
+    box.style.display = "block";
+
+    box.innerHTML = `
+        <h3>Student Result Generated</h3>
+        <b>Student Name:</b> ${escapeHTML(s.name)}<br>
+        <b>Student ID:</b> ${escapeHTML(s.id)}<br>
+        <b>Total Marks:</b> ${s.total}/300<br>
+        <b>Average:</b> ${s.average.toFixed(2)}<br>
+        <b>Percentage:</b> ${s.percentage.toFixed(2)}%<br>
+        <b>Final Result:</b> ${s.status}
+    `;
+}
+
+function displayStudents() {
+
+    let search = document.getElementById("searchInput")
+        .value.toLowerCase();
+
+    let filtered = students.filter(s =>
+        s.id.toLowerCase().includes(search) ||
+        s.name.toLowerCase().includes(search)
+    );
+
+    let table = document.getElementById("studentTable");
+
+    if (filtered.length === 0) {
+        table.innerHTML =
+            `<tr><td colspan="7">No matching records found.</td></tr>`;
+        return;
+    }
+
+    table.innerHTML = filtered.map(s => `
+        <tr>
+            <td>${escapeHTML(s.id)}</td>
+            <td>${escapeHTML(s.name)}</td>
+            <td>${s.total}</td>
+            <td>${s.average.toFixed(2)}</td>
+            <td>${s.percentage.toFixed(2)}%</td>
+            <td>${s.status}</td>
+            <td>
+                <button class="delete-btn"
+                onclick="deleteStudent('${encodeURIComponent(s.id)}')">
+                Delete</button>
+            </td>
+        </tr>
+    `).join("");
+}
+
+function deleteStudent(encodedId) {
+
+    let id = decodeURIComponent(encodedId);
+
+    students = students.filter(s => s.id !== id);
+
+    displayStudents();
+    updateDashboard();
+    document.getElementById("resultBox").style.display = "none";
+}
+
+function updateDashboard() {
+
+    let total = students.length;
+    let passed = students.filter(s => s.status === "PASS").length;
+    let failed = students.filter(s => s.status === "FAIL").length;
+
+    let average = total === 0 ? 0 :
+        students.reduce((sum, s) => sum + s.percentage, 0) / total;
+
+    document.getElementById("totalStudents").textContent = total;
+    document.getElementById("passedStudents").textContent = passed;
+    document.getElementById("failedStudents").textContent = failed;
+    document.getElementById("classAverage").textContent =
+        average.toFixed(1) + "%";
+}
+
+function clearForm() {
+
+    ["studentId", "studentName", "mark1", "mark2", "mark3"]
+    .forEach(id => document.getElementById(id).value = "");
+}
+
+function escapeHTML(value) {
+    return String(value).replace(/[&<>"']/g, char => ({
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#39;"
+    })[char]);
+}
+
+</script>
+
+</body>
+</html>
